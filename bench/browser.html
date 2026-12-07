@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>jpeg-lossless-wasm benchmark</title>
+<!-- Serve the repository root (e.g. `python3 -m http.server 8765`), run `node bench/make-samples.mjs` first, then
+     open http://localhost:8765/bench/browser.html -->
+<script type="importmap">
+{ "imports": { "jpeg-lossless-decoder-js": "../node_modules/jpeg-lossless-decoder-js/release/lossless.js" } }
+</script>
+<pre id="out">running…</pre>
+<script type="module">
+import { Decoder as JsDecoder } from 'jpeg-lossless-decoder-js';
+import init, { decode } from '../js/index.js';
+import wasmInit from '../pkg/jpeg_lossless_wasm.js';
+import { runBench, markdown } from './run.mjs';
+
+const out = document.getElementById('out');
+const log = line => (out.textContent += '\n' + line);
+await init();
+const wasm = await wasmInit(); // already loaded: returns the exports
+const cases = await (await fetch('samples/cases.json')).json();
+for (const c of cases) c.bytes = new Uint8Array(await (await fetch('samples/' + c.file)).arrayBuffer());
+out.textContent = navigator.userAgent;
+await new Promise(r => setTimeout(r, 50));
+const rows = runBench(cases, { JsDecoder, decode, wasm, log });
+const brand = navigator.userAgentData?.brands?.map(b => `${b.brand} ${b.version}`).join(', ') ?? navigator.userAgent;
+window.benchResult = markdown(rows, brand);
+log('\n' + window.benchResult);
+</script>

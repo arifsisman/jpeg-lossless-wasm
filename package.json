@@ -1,0 +1,59 @@
+{
+  "name": "jpeg-lossless-wasm",
+  "version": "0.1.0",
+  "description": "Fast JPEG Lossless (Process 14, DICOM) decoder: Rust/WebAssembly, a drop-in replacement for jpeg-lossless-decoder-js.",
+  "license": "MIT",
+  "type": "module",
+  "module": "./js/index.js",
+  "types": "./js/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./js/index.d.ts",
+      "node": "./js/node.js",
+      "default": "./js/index.js"
+    },
+    "./jpeg_lossless_wasm_bg.wasm": "./pkg/jpeg_lossless_wasm_bg.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "js/index.js",
+    "js/index.d.ts",
+    "js/node.js",
+    "pkg/jpeg_lossless_wasm.js",
+    "pkg/jpeg_lossless_wasm.d.ts",
+    "pkg/jpeg_lossless_wasm_bg.wasm",
+    "pkg/jpeg_lossless_wasm_bg.wasm.d.ts",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./js/node.js"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "keywords": [
+    "jpeg",
+    "lossless",
+    "jpeg-lossless",
+    "dicom",
+    "medical",
+    "decoder",
+    "process14",
+    "wasm",
+    "webassembly",
+    "rust",
+    "cornerstone"
+  ],
+  "scripts": {
+    "build": "wasm-pack build --release --target web --out-dir pkg --out-name jpeg_lossless_wasm --no-pack && rm -f pkg/.gitignore",
+    "test": "cargo test --release && node --test tests/js/*.test.mjs && tsc -p tests/js/tsconfig.json",
+    "bench": "node --expose-gc bench/node-bench.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "jpeg-lossless-decoder-js": "2.1.2",
+    "typescript": "^5.9.3"
+  }
+}
