@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "JPEG Lossless (Process 14, DICOM) decoder: Rust compiled to WebAssembly"
 license = "MIT"
+repository = "https://github.com/arifsisman/jpeg-lossless-wasm"
 publish = false
 
 [lib]

@@ -33,6 +33,14 @@
   "engines": {
     "node": ">=20.19"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arifsisman/jpeg-lossless-wasm.git"
+  },
+  "homepage": "https://github.com/arifsisman/jpeg-lossless-wasm#readme",
+  "bugs": {
+    "url": "https://github.com/arifsisman/jpeg-lossless-wasm/issues"
+  },
   "keywords": [
     "jpeg",
     "lossless",
